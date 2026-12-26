@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Smart Digital Wardrobe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>My Smart Digital Wardrobe</h1>
+    </header>
+
+    <div class="container">
+
+        <div class="add-card">
+            <h2>Add New Dress</h2>
+            <form action="/add" method="POST" class="add-form">
+                <select name="category" class="add-select" required>
+    <option value="" disabled selected>Select Category</option>
+    <option value="Top">Top</option>
+    <option value="Dress">Dress</option>
+    <option value="Jeans">Jeans</option>
+</select>
+
+                <input type="text" name="color" placeholder="Color" required>
+                <input type="text" name="category" placeholder="Category" required>
+                <!-- Change 1: Image URL box -->
+                <input type="url" name="image" placeholder="Image URL (optional)">
+                <button type="submit" class="btn-add">Add Dress</button>
+            </form>
+        </div>
+
+        <h2 class="section-title">My Clothes</h2>
+                <div class="filter-bar">
+            <a href="/" class="filter-btn {% if selected_category == 'All' %}active{% endif %}">All</a>
+            <a href="/?category=Top" class="filter-btn {% if selected_category == 'Top' %}active{% endif %}">Top</a>
+            <a href="/?category=Dress" class="filter-btn {% if selected_category == 'Dress' %}active{% endif %}">Dress</a>
+            <a href="/?category=Jeans" class="filter-btn {% if selected_category == 'Jeans' %}active{% endif %}">Jeans</a>
+        </div>
+                <form action="/" method="GET" class="search-form">
+            <input type="hidden" name="category" value="{{ selected_category }}">
+            <input type="text" name="q" value="{{ search_query }}" placeholder="Search by dress name or color..." class="search-input">
+            <button type="submit" class="btn-search">Search</button>
+            {% if search_query %}
+                <a href="/?category={{ selected_category }}" class="btn-clear">Clear</a>
+            {% endif %}
+        </form>
+
+
+
+        <div class="wardrobe-grid">
+            {% for dress in clothes %}
+                <div class="dress-card">
+                    <div>
+                        <!-- Change 2: Dress photo tag -->
+                        {% if dress.image %}
+                            <img src="{{ dress.image }}" alt="{{ dress.name }}" class="dress-img">
+                        {% endif %}
+                        <span class="category-badge">{{ dress.category }}</span>
+                        <h3>{{ dress.name }}</h3>
+                        <p class="dress-color">Color: {{ dress.color }}</p>
+                    </div>
+                    <form action="/delete/{{ loop.index0 }}" method="POST">
+                        <button type="submit" class="btn-delete">Delete</button>
+                    </form>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>No dresses found matching your search or filter.</p>
+                    <a href="/" class="btn-search">Show All Clothes</a>
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</body>
+</html>

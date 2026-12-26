@@ -1,0 +1,44 @@
+[
+    {
+        "name": "Kurti",
+        "color": "Blue",
+        "category": "Traditional",
+        "image": "https://i.pinimg.com/736x/f8/d2/04/f8d2044c0d7e19630752478355180f36.jpg"
+    },
+    {
+        "name": "Jeans",
+        "color": "Black",
+        "category": "jeans",
+        "image": "https://i.pinimg.com/736x/5b/97/3f/5b973f7f2adee95144de3887f5e68cdf.jpg"
+    },
+    {
+        "name": "jeans",
+        "color": "black",
+        "category": "jeans",
+        "image": "https://i.pinimg.com/736x/d3/7c/aa/d37caa341f910f84a7bfd2a2df968ad3.jpg"
+    },
+    {
+        "name": "chudi",
+        "color": "purple",
+        "category": "top",
+        "image": "https://i.pinimg.com/736x/65/5c/3e/655c3e3fcc533004d389eca52ba87c90.jpg"
+    },
+    {
+        "name": "t shirt",
+        "color": "black",
+        "category": "top",
+        "image": "https://i.pinimg.com/736x/81/67/98/816798c27bb7d680dd75365c8086f42a.jpg"
+    },
+    {
+        "name": "hoodie",
+        "color": "purple",
+        "category": "top",
+        "image": "https://i.pinimg.com/736x/15/ef/e9/15efe9a698aa0a957d1f2ba01807639c.jpg"
+    },
+    {
+        "name": "turtle neck top",
+        "color": "brown",
+        "category": "dress",
+        "image": "https://i.pinimg.com/736x/05/fe/6f/05fe6fa29092549841ba2bc67886843e.jpg"
+    }
+]
